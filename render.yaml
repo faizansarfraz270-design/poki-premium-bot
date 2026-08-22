@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: poki-premium-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn bot:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
+      - key: OWNER_USERNAME
+        value: "@pokiXowner"
+      - key: BOT_NAME
+        value: "Poki Premium Bot"
